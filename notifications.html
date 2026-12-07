@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Park@Perak | Notifications</title><style>
+:root{--yellow:#ffce32;--ink:#171717;--muted:#656565;--line:#e5e5e5;--bg:#fafafa}*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;align-items:center;justify-content:center;padding:12px;background:#e8e8e8;overflow:hidden;color:var(--ink);font:15px/1.5 'Segoe UI',Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #b68000;outline-offset:2px}svg{flex-shrink:0;vertical-align:middle}h1,h2,p{margin:0}h1{font-size:25px;line-height:1.2;letter-spacing:-.6px}h2{font-size:16px}.phone{width:400px;height:min(850px,calc(100dvh - 24px));max-width:100%;border:9px solid #171717;border-radius:35px;background:var(--bg);box-shadow:0 16px 48px #0003;display:flex;flex-direction:column;overflow:hidden;position:relative}.statusbar{height:29px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:2px 21px 0;font-size:11px;font-weight:700;background:white;position:relative}.statusbar:after{content:'';position:absolute;width:66px;height:6px;border-radius:10px;background:#171717;left:50%;top:8px;transform:translateX(-50%)}.status-icons{display:flex;gap:5px;align-items:center}.status-icons svg{width:14px;height:12px}.header{background:white;flex-shrink:0;border-bottom:1px solid var(--line)}.header-inner{padding:10px 17px;display:flex;align-items:center;justify-content:space-between}.back{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:750}.back svg{width:23px;height:23px}.iconbtn{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:white}.main{width:100%;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d6d6d6 transparent;padding:17px}.nav{position:relative;flex-shrink:0;background:white;border-top:1px solid var(--line);padding:6px 6px 5px}.nav-inner{display:flex;gap:2px}.nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:49px;gap:4px;border-radius:9px;color:var(--muted);font-size:10px}.nav a svg{width:21px;height:21px}.nav a[aria-current=page],.nav a:hover{background:var(--yellow);color:#171717;font-weight:700}.home-indicator{height:12px;background:white;display:flex;align-items:center;justify-content:center;flex-shrink:0}.home-indicator:before{content:'';width:100px;height:4px;background:#171717;border-radius:10px}[hidden]{display:none!important}
+.intro{margin-bottom:13px}.summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px;background:#fff6d6;border:1px solid #efdfaa;border-radius:14px;margin:12px 0}.summary strong{display:block;font-size:15px}.summary small{font-size:12px;color:#655c43}.text-btn{background:none;border:0;text-decoration:underline;font-size:12px;font-weight:600;padding:7px 0}.text-btn:disabled{opacity:.45;cursor:default}.filters{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:12px}.filters button{min-width:0;padding:8px 2px;border:1px solid #ddd;background:white;border-radius:8px;font-size:11px}.filters button[aria-pressed=true]{background:#ffce32;border-color:#c9a01c;font-weight:700}.section-title{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;gap:8px}.section-title small{color:#656565;font-size:11px}.note-list{display:grid;gap:8px}.note{background:white;border:1px solid #e0e0e0;border-radius:14px;padding:12px;display:flex;align-items:flex-start;gap:10px}.note.unread{background:#fffdf4;border-color:#e8dba5}.note-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;flex-shrink:0;background:#eee;color:#555;font-size:20px;font-weight:700}.note-icon.success{background:#dff7e7;color:#166534}.note-icon.warning{background:#fff1b3;color:#805d00}.note-icon.failed{background:#fde7e7;color:#b42318}.note-body{min-width:0;flex:1}.note-title{display:flex;align-items:center;gap:6px;justify-content:space-between}.note-title strong{font-size:14px;overflow-wrap:anywhere;line-height:1.3}.dot{width:7px;height:7px;border-radius:50%;background:#a47500;flex-shrink:0}.note p{font-size:12px;color:#555;margin:4px 0;overflow-wrap:anywhere}.note time{font-size:11px;color:#656565}.actions{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:8px}.action{background:#ffce32;border:1px solid #e0b42a;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:700}.read-btn{background:none;border:0;text-decoration:underline;font-size:11px;padding:6px 0;color:#555}.empty{background:white;border:1px solid #e5e5e5;border-radius:14px;padding:28px 12px;text-align:center;color:#656565}.empty strong{display:block;color:#171717;font-size:15px;margin:7px 0}.empty p{font-size:12px}.prefs{background:white;border:1px solid #e5e5e5;border-radius:14px;padding:0 12px}.pref{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee;cursor:pointer}.pref:last-child{border:0}.pref strong{display:block;font-size:13px}.pref small{display:block;font-size:11px;color:#656565}.pref input{appearance:none;width:42px;height:24px;background:#ccc;border:1px solid #bbb;border-radius:30px;position:relative;flex-shrink:0;margin:0;cursor:pointer}.pref input:before{content:'';position:absolute;width:18px;height:18px;top:2px;left:2px;background:white;border-radius:50%;transition:transform .15s}.pref input:checked{background:#ffce32;border-color:#d1a92b}.pref input:checked:before{background:#171717;transform:translateX(18px)}[hidden]{display:none!important}@media(max-width:420px){body{padding:0;background:#171717}.phone{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}}
+</style></head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+ <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-7h6v7"/></symbol>
+ <symbol id="car" viewBox="0 0 24 24"><path d="m5 17-1 2m15-2 1 2M3 17v-5l2-2 2-5h10l2 5 2 2v5zM3 12h18M7 15h.01M17 15h.01"/></symbol>
+ <symbol id="wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18M16 13h5m-5 2h.01"/></symbol>
+ <symbol id="history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.7-6.4L3 8m0-5v5h5m4-1v5l4 2"/></symbol>
+ <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
+ <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 8-3 8-3 10h18c0-2-3-2-3-10M10 21h4"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="receipt" viewBox="0 0 24 24"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM9 9h6m-6 4h6"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 4h.01"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3L2.8 9.7l6.4-.9z"/></symbol>
+</svg>
+<div class="phone">
+<div class="statusbar" aria-hidden="true"><span id="phone-time"></span><span class="status-icons"><svg viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".5"/><rect x="4" y="5" width="3" height="7" rx=".5"/><rect x="8" y="2" width="3" height="10" rx=".5"/><rect x="12" y="0" width="3" height="12" rx=".5"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 3q7-5 14 0M4 6q4-3 8 0M7 9q1-1 2 0"/></svg><svg viewBox="0 0 18 12"><rect x="1" y="2" width="14" height="8" rx="2" stroke="currentColor" fill="none"/><rect x="3" y="4" width="10" height="4" rx="1" fill="currentColor"/><path d="M17 4v4" stroke="currentColor"/></svg></span></div>
+
+<header class="header"><div class="header-inner"><a class="back" href="dashboard.html"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#back"/></svg>Notifications</a><a class="iconbtn" href="support.html" aria-label="Help and support"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#help"/></svg></a></div></header>
+<main class="main">
+<div class="intro"><h1>Notifications</h1></div>
+<section class="summary"><div><strong id="unread-count" aria-live="polite">0 unread notifications</strong><small>Parking and payment updates</small></div><button class="text-btn" id="mark-all">Mark all as read</button></section>
+<div class="filters" aria-label="Notification filters"><button data-filter="all" aria-pressed="true">All</button><button data-filter="unread" aria-pressed="false">Unread</button><button data-filter="parking" aria-pressed="false">Parking</button><button data-filter="payment" aria-pressed="false">Payments</button><button data-filter="pass" aria-pressed="false">Passes</button></div>
+<section><div class="section-title"><h2>Updates</h2><small id="count"></small></div><div id="notes" class="note-list"></div></section>
+<section><div class="section-title"><h2>Notification preferences</h2></div><div class="prefs">
+<label class="pref"><span><strong>Parking reminders</strong><small>15 minutes before expiry</small></span><input id="pref-parking" type="checkbox" role="switch" checked></label>
+<label class="pref"><span><strong>Payment updates</strong><small>Payments, extensions and top-ups</small></span><input id="pref-payment" type="checkbox" role="switch" checked></label>
+<label class="pref"><span><strong>Pass reminders</strong><small>24 hours before expiry</small></span><input id="pref-pass" type="checkbox" role="switch" checked></label>
+</div></section>
+</main><nav class="nav" aria-label="Main navigation"><div class="nav-inner">
+ <a href="dashboard.html"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#home"/></svg>Home</a>
+ <a href="parking.html" id="parking-nav"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#car"/></svg>Parking</a>
+ <a href="wallet.html"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#wallet"/></svg>Wallet</a>
+ <a href="history.html"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#history"/></svg>History</a>
+ <a href="profile.html"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#user"/></svg>Profile</a>
+</div></nav><div class="home-indicator" aria-hidden="true"></div></div><script src="demo-clock.js"></script><script src="parking-rules.js"></script><script>
+(()=>{
+'use strict';
+// State
+const state=DemoClock.loadState(),$=id=>document.getElementById(id),minute=60000;
+const groups=['parking','payment','pass'];let filter='all',signature='';
+const prefs=()=>state.notificationPreferences??(state.notificationPreferences={parking:true,payment:true,pass:true});
+const reads=()=>Array.isArray(state.notificationRead)?state.notificationRead:(state.notificationRead=[]);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+const types={parking:'Parking payment',extension:'Parking extension',daily:'Daily pass',monthly:'Monthly pass',utc:'UTC parking',topup:'Wallet top-up'};
+const aliases={parkingextension:'extension',dailypass:'daily',monthlypass:'monthly',utcparking:'utc',wallettopup:'topup',walletreload:'topup',reload:'topup'};
+const kind=t=>{const k=String(t.kind||t.type||'').toLowerCase().replace(/[^a-z]/g,'');return aliases[k]||k;};
+const short=t=>new Intl.DateTimeFormat('en-MY',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kuala_Lumpur'}).format(t);
+const money=n=>'RM '+Number(n).toFixed(2);
+// Alerts
+function collect(now){
+ const list=[];
+ const add=(id,group,tone,title,body,time,action,target)=>list.push({id,group,tone,title,body,time,action,target});
+ for(const t of state.transactions||[]){
+  if(!t?.id||!Number.isFinite(t.amount))continue;
+  const k=kind(t),name=types[k]||'Payment',date=[t.confirmedAt,t.date,t.createdAt,t.time].find(Number.isFinite);
+  if(date===undefined||date>now)continue;
+  const body=[t.vehicle,money(t.amount)].filter(Boolean).join(' · ');
+  if(t.status==='Successful')add('tx:'+t.id+':success','payment','success',name+' successful',body,date,'View receipt',t.id);
+  if(t.status==='Pending')add('tx:'+t.id+':pending','payment','warning',name+' pending',body,date,'Check status',t.id);
+  if(t.status==='Failed')add('tx:'+t.id+':failed','payment','failed',name+' unsuccessful',body,date,'View details',t.id);
+ }
+ for(const a of state.activeSessions||[]){
+  if(!a?.id||!Number.isFinite(a.start)||!Number.isFinite(a.end)||now<a.start)continue;
+  const place=ParkingRules.getCouncil(a.councilId||a.council)?.name||a.council||'';
+  if(now>=a.end)add('parking:'+a.id+':'+a.end+':expired','parking','failed','Parking expired',a.vehicle+' · Ended '+short(a.end),a.end,'View parking',a.id);
+  else if(a.end-now<=15*minute){
+   const q=ParkingRules.extensionQuote(a,30,{now,allowDemo:a.allowDemo===true&&DemoClock.snapshot().mode==='demo'});
+   const canExtend=q?.canPay&&q.amount>0&&!ParkingRules.pendingFor(state,a.vehicle);
+   add('parking:'+a.id+':'+a.end+':soon','parking','warning','Parking expires soon',a.vehicle+' · '+Math.ceil((a.end-now)/minute)+' min remaining'+(place?' · '+place:''),Math.max(a.start,a.end-15*minute),canExtend?'Extend parking':'View parking',a.id);
+  }
+ }
+ for(const p of state.passes||[]){
+  if(!p?.id||p.status!=='Successful'||!Number.isFinite(p.start)||!Number.isFinite(p.end)||now<p.start)continue;
+  const name=p.type==='monthly'?'Monthly pass':'Daily pass',body=p.vehicle+' · '+DemoClock.format(p.end);
+  if(now>=p.end)add('pass:'+p.id+':expired','pass','failed',name+' expired',body,p.end,'View receipt',p.transactionId||p.id);
+  else if(p.end-now<=24*60*minute)add('pass:'+p.id+':soon','pass','warning',name+' expires soon',body,Math.max(p.start,p.end-24*60*minute),'View receipt',p.transactionId||p.id);
+ }
+ return list.filter(n=>prefs()[n.group]!==false).sort((a,b)=>b.time-a.time||a.id.localeCompare(b.id));
+}
+function mark(ids){state.notificationRead=[...new Set([...reads(),...ids])];DemoClock.save();signature='';render();}
+function open(n){mark([n.id]);if(n.action==='View receipt'){state.receiptTransactionId=n.target;DemoClock.go('receipt.html');}else if(n.action==='Check status'||n.action==='View details'){state.paymentTransactionId=n.target;DemoClock.go('payment-status.html');}else if(n.action==='Extend parking'){state.extensionDraft={sessionId:n.target};delete state.activeViewSessionId;DemoClock.go('extend.html');}else{state.activeViewSessionId=n.target;DemoClock.go('active.html');}}
+// Display
+function render(){
+ const now=DemoClock.now();$('phone-time').textContent=DemoClock.parts(now).time;
+ const all=collect(now),read=new Set(reads()),unread=all.filter(n=>!read.has(n.id));
+ $('unread-count').textContent=unread.length+' unread notification'+(unread.length===1?'':'s');$('mark-all').disabled=!unread.length;
+ for(const g of groups)$('pref-'+g).checked=prefs()[g]!==false;
+ const visible=all.filter(n=>filter==='all'||(filter==='unread'&&!read.has(n.id))||n.group===filter);
+ $('count').textContent=visible.length+' update'+(visible.length===1?'':'s');
+ const key=JSON.stringify([visible,reads()]);if(key===signature)return;signature=key;
+ const host=$('notes');host.replaceChildren();
+ if(!visible.length){const box=el('div','empty');box.innerHTML='<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#bell"/></svg>';box.append(el('strong','',filter==='unread'?"You're all caught up":'No notifications'),el('p','','New updates will appear here.'));host.append(box);return;}
+ for(const n of visible){const card=el('article','note'+(read.has(n.id)?'':' unread'));card.dataset.id=n.id;
+  const icon=el('span','note-icon '+n.tone,n.tone==='success'?'✓':n.tone==='failed'?'!':'◷');icon.setAttribute('aria-hidden','true');
+  const body=el('div','note-body'),title=el('div','note-title');title.append(el('strong','',n.title));if(!read.has(n.id)){const dot=el('span','dot');dot.setAttribute('aria-label','Unread');title.append(dot);}body.append(title,el('p','',n.body),el('time','',DemoClock.format(n.time)));
+  const actions=el('div','actions'),action=el('button','action',n.action);action.onclick=()=>open(n);actions.append(action);if(!read.has(n.id)){const b=el('button','read-btn','Mark as read');b.onclick=()=>mark([n.id]);actions.append(b);}body.append(actions);card.append(icon,body);host.append(card);
+ }
+}
+// Filters
+for(const b of document.querySelectorAll('[data-filter]'))b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));signature='';render();};
+$('mark-all').onclick=()=>mark(collect(DemoClock.now()).map(n=>n.id));
+for(const g of groups)$('pref-'+g).onchange=()=>{prefs()[g]=$('pref-'+g).checked;DemoClock.save();signature='';render();};
+// Navigation
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href');if(!/^[\w-]+\.html$/.test(href))return;e.preventDefault();DemoClock.go(href);});
+DemoClock.bind(state,{onChange:reason=>{if(reason==='reset-data'){filter='all';document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filter==='all')));}signature='';render();}});DemoClock.mountPanel();render();DemoClock.save();setInterval(render,1000);
+})();
+</script></body></html>
