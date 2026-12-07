@@ -17,14 +17,14 @@
 <header class="header"><a class="back" href="dashboard.html"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#back"/></svg>My parking</a><a class="iconbtn" href="notifications.html" aria-label="Notifications"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#bell"/></svg></a></header>
 <main class="main">
 <div class="notice hidden" id="pending"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#clock"/></svg><div><strong>Payment pending</strong><br><a href="payment-status.html">Check payment status</a></div></div>
-<section><div class="section-title"><h2 id="session-heading">Parking sessions</h2><a id="session-link" href="history.html">History</a></div>
+<section id="sessions-section"><div class="section-title"><h2 id="session-heading">Parking sessions</h2><a id="session-link" href="history.html">History</a></div>
 <div class="panel empty hidden" id="empty"><svg width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#car"/></svg><h2 id="empty-title">No active parking</h2><p class="muted" id="empty-description">Start a parking session when you need it.</p><a class="button yellow" id="start-parking" href="parking.html">Pay parking</a></div>
 <div id="session-list" style="display:grid;gap:8px"></div><template id="session-template"><div class="panel"><div class="row"><strong class="plate" id="vehicle"></strong><span class="status-tag" id="tag"></span></div><p class="muted" id="council"></p>
 <div class="countbox" id="countbox"><p class="muted" id="count-label">Time remaining</p><div class="count" id="count">00:00:00</div><div class="progress" aria-hidden="true"><span id="progress"></span></div><p class="muted" id="expiry-short"></p></div>
 <div class="notice hidden" id="warning"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#clock"/></svg><span id="warning-text"></span></div>
 <div class="detail"><span>Start time</span><strong id="start"></strong></div><div class="detail"><span>Expiry time</span><strong id="end"></strong></div><div class="detail"><span>Paid duration</span><strong id="duration"></strong></div><div class="detail"><span>Total paid</span><strong id="amount"></strong></div>
 <div class="actions"><a class="button yellow" id="extend" href="extend.html">Extend parking</a><a class="button" id="receipt" href="receipt.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#receipt"/></svg>View receipt</a></div></div></template><a class="button yellow" id="another" href="parking.html" style="margin-top:8px">Pay parking for another vehicle</a></section>
-<section id="passes-section"><div class="section-title"><h2>Parking passes</h2><a href="daily-pass.html">Buy pass</a></div><div class="panel empty" id="empty-passes"><svg width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#receipt"/></svg><strong>No active passes</strong><p class="muted">Your daily and monthly passes appear here.</p></div><div id="pass-list"></div></section>
+<section id="passes-section"><div class="section-title"><h2 id="passes-title">Parking passes</h2><a id="passes-link" href="daily-pass.html">Buy pass</a></div><div class="panel empty" id="empty-passes"><svg width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#receipt"/></svg><strong id="empty-pass-title">No active passes</strong><p class="muted" id="empty-pass-description">Your daily and monthly passes appear here.</p></div><div id="pass-list"></div></section>
 </main><nav class="nav" aria-label="Main navigation"><div class="nav-inner">
  <a href="dashboard.html"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#home"/></svg>Home</a>
  <a href="active.html" aria-current="page" id="parking-nav"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#car"/></svg>Parking</a>
@@ -45,15 +45,31 @@ const place=p=>ParkingRules.getCouncil(p.councilId||p.council)?.name||p.council|
 const clock=n=>[Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(v=>String(v).padStart(2,'0')).join(':');
 let passSignature='';
 // Passes
-function renderPasses(now,pending){
- const list=(Array.isArray(state.passes)?state.passes:[]).filter(p=>p?.status==='Successful'&&['daily','monthly'].includes(p.type)&&Number.isFinite(p.start)&&Number.isFinite(p.end)&&p.end>now);
- const signature=JSON.stringify(list.map(p=>[p,p.start<=now,pending]));show('empty-passes',!list.length);
+function renderPasses(now,selectedId){
+ const detail=selectedId!=null&&selectedId!=='';
+ const all=(Array.isArray(state.passes)?state.passes:[]).filter(p=>p?.status==='Successful'&&['daily','monthly'].includes(p.type)&&Number.isFinite(p.start)&&Number.isFinite(p.end));
+ const list=detail?all.filter(p=>String(p.id||p.transactionId)===String(selectedId)).slice(0,1):all.filter(p=>p.end>now);
+ $('passes-title').textContent=detail?'Pass details':'Parking passes';
+ $('passes-link').href=detail?'active.html':'daily-pass.html';$('passes-link').textContent=detail?'View all':'Buy pass';
+ $('empty-pass-title').textContent=detail?'Pass unavailable':'No active passes';$('empty-pass-description').textContent=detail?'This parking pass is no longer available.':'Your daily and monthly passes appear here.';
+ const signature=JSON.stringify([detail,list.map(p=>[p,p.start>now?'Upcoming':p.end<=now?'Expired':'Active'])]);show('empty-passes',!list.length);
  if(signature===passSignature)return;passSignature=signature;$('pass-list').replaceChildren();
- for(const p of list){const card=document.createElement('article');card.className='panel pass';const row=document.createElement('div');row.className='row';const title=document.createElement('strong');title.textContent=(p.type==='daily'?'Daily pass':'Monthly pass')+' · '+p.vehicle;const tag=document.createElement('span');tag.className='status-tag'+(p.start>now?' upcoming':'');tag.textContent=p.start>now?'Upcoming':'Active';row.append(title,tag);const loc=document.createElement('p');loc.className='muted';loc.textContent=place(p);const validity=document.createElement('p');validity.className='muted';validity.textContent=time(p.start)+' – '+time(p.end);const a=document.createElement('a');a.className='button';a.href='receipt.html';a.dataset.receipt=p.transactionId||p.id;a.textContent='View receipt';card.append(row,loc,validity,a);$('pass-list').append(card);}
+ for(const p of list){
+  const card=document.createElement('article');card.className='panel pass';const row=document.createElement('div');row.className='row';const title=document.createElement('strong');title.textContent=(p.type==='daily'?'Daily pass':'Monthly pass')+' · '+p.vehicle;
+  const status=p.start>now?'Upcoming':p.end<=now?'Expired':'Active';const tag=document.createElement('span');tag.className='status-tag'+(status==='Upcoming'?' upcoming':status==='Expired'?' expired':'');tag.textContent=status;row.append(title,tag);
+  const loc=document.createElement('p');loc.className='muted';loc.textContent=place(p);card.append(row,loc);
+  if(detail){
+   const unit=p.type==='daily'?'day':'month',units=Number(p.units)||1;
+   const add=(label,value)=>{const line=document.createElement('div');line.className='detail';const name=document.createElement('span');name.textContent=label;const val=document.createElement('strong');val.textContent=value;line.append(name,val);card.append(line);};
+   add('Valid from',time(p.start));add('Valid until',time(p.end));add('Pass duration',units+' '+unit+(units===1?'':'s'));add('Total paid',money(p.amount));
+  }else{const validity=document.createElement('p');validity.className='muted';validity.textContent=time(p.start)+' – '+time(p.end);card.append(validity);}
+  const a=document.createElement('a');a.className='button';a.href='receipt.html';a.dataset.receipt=p.transactionId||p.id;a.textContent='View receipt';card.append(a);$('pass-list').append(card);
+ }
 }
 // Session
 function render(){
- const now=DemoClock.now(),selectedSession=state.activeViewSessionId,detail=selectedSession!=null&&selectedSession!=='';
+ const now=DemoClock.now(),selectedSession=state.activeViewSessionId,selectedPass=state.activeViewPassId,passDetail=selectedPass!=null&&selectedPass!=='',detail=!passDetail&&selectedSession!=null&&selectedSession!=='';
+ show('sessions-section',!passDetail);if(passDetail){$('phone-time').textContent=DemoClock.parts(now).time;show('pending',false);show('passes-section',true);renderPasses(now,selectedPass);return;}
  const all=ParkingRules.sessions(state).filter(a=>a&&Number.isFinite(a.start)&&Number.isFinite(a.end)&&a.end>a.start),live=ParkingRules.liveSessions(state,now);
  const selected=detail?all.find(a=>String(a.id)===String(selectedSession)):null;
  const list=detail?(selected?[selected]:[]):[...live,...all.filter(a=>!live.includes(a)).filter((a,i,arr)=>arr.findIndex(b=>ParkingRules.samePlate(a.vehicle,b.vehicle))===i&&!live.some(b=>ParkingRules.samePlate(a.vehicle,b.vehicle)))];
@@ -73,10 +89,10 @@ function render(){
  const q=live?ParkingRules.extensionQuote(a,30,{now,allowDemo:a.allowDemo===true&&DemoClock.snapshot().mode==='demo'}):null,canExtend=!!(q?.canPay&&q.amount>0);field('warning').classList.toggle('hidden',!(expired||live&&(remaining<=900||!canExtend)));field('warning').classList.toggle('expired',expired);field('warning-text').textContent=expired?'Parking has expired.':!canExtend?'No further paid parking available today.':'Parking expires in '+Math.ceil(remaining/60)+' min.';
  const link=field('extend');link.href=p?'payment-status.html':live?'extend.html':'parking.html';link.textContent=p?'Check payment status':live?'Extend parking':'Start new parking';link.dataset.session=a.id;link.dataset.pending=p?.id||'';link.setAttribute('aria-disabled',String(!p&&live&&!canExtend));link.tabIndex=!p&&live&&!canExtend?-1:0;
  field('receipt').dataset.receipt=a.transactionId||a.id;});
- if(!detail)renderPasses(now,pending);
+ if(!detail)renderPasses(now,null);
 }
 // Navigation
-document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href');if(!/^[\w-]+\.html$/.test(href))return;e.preventDefault();if(a.getAttribute('aria-disabled')==='true')return;delete state.activeViewSessionId;if(a.dataset.receipt)state.receiptTransactionId=a.dataset.receipt;if(href==='extend.html')state.extensionDraft={sessionId:a.dataset.session};if(href==='payment-status.html'){if(a.dataset.pending)state.paymentTransactionId=a.dataset.pending;else ParkingRules.selectPending(state);}DemoClock.go(href);});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href');if(!/^[\w-]+\.html$/.test(href))return;e.preventDefault();if(a.getAttribute('aria-disabled')==='true')return;delete state.activeViewSessionId;delete state.activeViewPassId;if(href==='active.html'){DemoClock.save();render();document.querySelector('.main').scrollTop=0;return;}if(a.dataset.receipt)state.receiptTransactionId=a.dataset.receipt;if(href==='extend.html')state.extensionDraft={sessionId:a.dataset.session};if(href==='payment-status.html'){if(a.dataset.pending)state.paymentTransactionId=a.dataset.pending;else ParkingRules.selectPending(state);}DemoClock.go(href);});
 DemoClock.bind(state,{onChange:render});DemoClock.mountPanel();DemoClock.save();render();setInterval(render,1000);
 })();
 </script></body></html>
