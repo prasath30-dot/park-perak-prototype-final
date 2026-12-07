@@ -27,7 +27,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 .hidden{display:none!important}.startup-error{background:#fde7e7;color:#b42318;border:1px solid #ecc5c5;padding:12px;border-radius:12px;margin-bottom:12px;font-size:13px}
 .session[data-session]{position:relative;cursor:pointer}.session[data-session]:hover{border-color:#c49b18}.session .session-detail:after{content:"";position:absolute;inset:0;border-radius:inherit}.session .session-detail:focus-visible{outline:none}.session .session-detail:focus-visible:after{outline:3px solid #b68000;outline-offset:2px}.session .button{position:relative;z-index:1}.session-detail:after{border-radius:15px!important}
 </style>
-</head>
+<style>@media (max-width:960px), (hover:none) and (pointer:coarse){#pp-demo-controller{display:none!important}}</style></head>
 <body>
 <!-- Inline SVG icons keep the page usable offline. -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -89,7 +89,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 </div></nav>
 <div class="home-indicator" aria-hidden="true"></div>
 </div>
-<script src="demo-clock.js"></script>
+<script src="demo-clock.js?v=desktop-controls-20261207"></script>
 <script src="parking-rules.js"></script>
 <script>
 'use strict';

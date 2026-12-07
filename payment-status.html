@@ -20,7 +20,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 
 .status-main{padding-top:12px}.steps{margin:9px 0 11px}.status-hero{padding:13px 10px 12px;margin-bottom:10px}.status-icon{width:52px;height:52px;margin-bottom:7px}.status-icon svg{width:28px;height:28px}.status-hero h1{font-size:23px;margin-bottom:3px}.status-hero p{font-size:12px}.status-hero .amount{font-size:29px;margin-top:6px}.status-tag{margin-top:4px}.details{gap:7px;margin-top:8px}.panel{padding:12px}.reference-row{padding-top:7px}.message{margin:10px 0;padding:9px}.message strong{margin-bottom:2px}.actions{gap:6px;margin-top:8px}.actions .button{min-height:41px;padding:8px 12px}.actions .text{min-height:32px}.status-hero[data-status=Successful] h1{color:#166534}.status-hero[data-status=Pending] h1{color:#856000}.status-hero[data-status=Failed] h1{color:#b42318}
 #success-actions{grid-template-columns:1fr 1fr}#success-actions .button{font-size:12px;padding:8px 6px}#success-actions .text{display:none}
-</style></head><body>
+</style><style>@media (max-width:960px), (hover:none) and (pointer:coarse){#pp-demo-controller{display:none!important}}</style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
  <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-7h6v7"/></symbol>
  <symbol id="car" viewBox="0 0 24 24"><path d="m5 17-1 2m15-2 1 2M3 17v-5l2-2 2-5h10l2 5 2 2v5zM3 12h18M7 15h.01M17 15h.01"/></symbol>
@@ -60,7 +60,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 </div></nav>
 <div class="home-indicator" aria-hidden="true"></div><div class="modal hidden" id="cancel-dialog" role="dialog" aria-modal="true" aria-labelledby="cancel-title"><div class="modal-card"><h2 id="cancel-title">Cancel this payment?</h2><p>This payment will be cancelled. You can try again afterwards.</p><div class="actions"><button class="button yellow" id="keep">Keep payment pending</button><button class="button outline" id="confirm-cancel">Cancel payment</button></div></div></div>
 </div>
-<script src="demo-clock.js"></script>
+<script src="demo-clock.js?v=desktop-controls-20261207"></script>
 <script src="parking-rules.js"></script>
 <script>
 (()=>{

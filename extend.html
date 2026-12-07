@@ -33,7 +33,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 .payment-main .form-card{padding:10px 12px;margin-bottom:8px}.payment-main .field-title{margin-bottom:6px}.details{gap:4px}.method{min-height:47px;padding:6px 8px;margin-top:5px}.steps{margin:7px 0 9px}.payment-main .amount-card{min-height:54px}.amount-card .muted{display:none}.method-icon{width:32px;height:32px}.amount-card strong{font-size:26px}.payment-main .heading{font-size:24px}.method-info{margin-top:6px}.security{margin:5px 0 0}.footer-action .continue:disabled{opacity:.55;cursor:not-allowed}.error .block-link{font-weight:700;text-decoration:underline;color:inherit}
 
 .payment-main{padding-top:12px}.heading{margin:0 0 10px}.hour-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.coupon{padding:8px}.coupon button{min-height:35px}.coupon-divider{margin:8px 0}.coupon-label{margin-bottom:5px}.until{width:100%;margin-top:7px}.active-tag{color:#166534;background:#ebfff0;border:1px solid #6fbe81;border-radius:20px;padding:3px 8px;font-size:11px;margin-left:auto}.detail strong{max-width:65%;text-align:right}.amount-card{display:flex;justify-content:space-between;align-items:center}.error p{margin:4px 0}.method-info:empty{display:none}.form-card .details{font-size:12px}.closing-note{font-size:12px;color:#166534;margin-top:5px}.footer-action{padding:8px 12px}.main{padding-left:12px;padding-right:12px}.method{min-height:44px}.form-card{margin-bottom:7px}.coupon button:disabled{opacity:.32}.coupon button[aria-pressed=true]:disabled{background:white}.remaining{font-variant-numeric:tabular-nums}.error-actions a,.error-actions button{font-size:12px}
-</style></head><body>
+</style><style>@media (max-width:960px), (hover:none) and (pointer:coarse){#pp-demo-controller{display:none!important}}</style></head><body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
  <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-7h6v7"/></symbol>
@@ -71,7 +71,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 <p class="method-info" id="method-info"></p>
 <div class="error hidden" id="insufficient" role="alert"><strong>Insufficient wallet balance</strong><p>Top up your wallet or choose another payment method.</p><div class="error-actions"><a href="topup.html" id="topup">Top up wallet</a><button type="button" id="change-method">Change payment method</button></div></div></section>
 </form></main><div class="footer-action hidden" id="actions"><a class="cancel" href="active.html" id="cancel">Cancel</a><button type="submit" form="extension-form" class="continue" id="confirm">Confirm extension</button></div><div class="home-indicator"></div></div>
-<script src="demo-clock.js"></script><script src="parking-rules.js"></script><script>
+<script src="demo-clock.js?v=desktop-controls-20261207"></script><script src="parking-rules.js"></script><script>
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),state=DemoClock.loadState();

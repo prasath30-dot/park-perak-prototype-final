@@ -4,7 +4,7 @@
 
 /* UTC */
 .main{gap:9px;padding:12px 14px 8px}.main h1{margin:0 0 3px;font-size:23px}.panel{padding:12px;margin:0}.intro{display:flex;gap:10px;align-items:center}.intro-icon{width:45px;height:45px;display:grid;place-items:center;background:#ffce32;border-radius:11px;flex-shrink:0}.intro-icon svg{width:26px;height:26px}.saved{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.vehicle-btn{display:flex;align-items:center;gap:7px;justify-content:center;min-height:44px;border:1px solid #d3d3d3;border-radius:9px;background:white;color:#171717;font-weight:750;cursor:pointer;padding:6px}.vehicle-btn.selected{background:#fff6d6;border-color:#c99a00;box-shadow:inset 0 0 0 1px #c99a00}.vehicle-btn svg{width:18px;height:18px}.search-row{display:flex;gap:7px;margin-top:7px}.search-row input{min-width:0;flex:1;border:1px solid #d3d3d3;border-radius:9px;font:inherit;padding:9px 10px;text-transform:uppercase;background:white}.search-row input::placeholder{text-transform:none}.search-row button{padding:9px 12px;cursor:pointer;white-space:nowrap}.search-row input:focus{outline:2px solid #b68000}.summary .detail{padding:6px 0}.summary .total{padding-top:9px}.summary .total strong{font-size:26px}.result-heading{margin-bottom:6px}.result-heading h2{font-size:17px}.paid .status-tag{background:#ebfff0}.empty{padding:12px 8px}.notice{margin:0}.status-tag{font-size:11px}.section-label{font-weight:700;font-size:14px}.receipt-action{margin-top:9px}.footer-action button:disabled{opacity:.5}.main .panel:last-child{margin-bottom:3px}button{cursor:pointer}.error{color:#b42318;font-size:12px;margin-top:6px}.notice a{font-weight:700}.empty p{font-size:13px}
-</style></head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+</style><style>@media (max-width:960px), (hover:none) and (pointer:coarse){#pp-demo-controller{display:none!important}}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
  <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-7h6v7"/></symbol>
  <symbol id="car" viewBox="0 0 24 24"><path d="m5 17-1 2m15-2 1 2M3 17v-5l2-2 2-5h10l2 5 2 2v5zM3 12h18M7 15h.01M17 15h.01"/></symbol>
  <symbol id="wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18M16 13h5m-5 2h.01"/></symbol>
@@ -36,7 +36,7 @@
  <a href="history.html"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#history"/></svg>History</a>
  <a href="profile.html"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#user"/></svg>Profile</a>
 </div></nav><div class="home-indicator" aria-hidden="true"></div></div>
-<script src="demo-clock.js"></script><script src="parking-rules.js"></script><script>
+<script src="demo-clock.js?v=desktop-controls-20261207"></script><script src="parking-rules.js"></script><script>
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),show=(id,v)=>$(id).classList.toggle('hidden',!v);
